@@ -265,6 +265,36 @@
       animation: heroImageZoom 10s ease-in-out infinite;
       transform-origin: center center;
     }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+
+    .hero-video.is-playing {
+      opacity: 1;
+    }
+
+    .hero.is-paused::after,
+    .hero.is-paused .hero-image {
+      animation-play-state: paused;
+    }
+
+    .hero-video-toggle {
+      position: absolute;
+      top: 7rem;
+      right: 1.5rem;
+      z-index: 3;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      background: rgba(12, 35, 64, 0.85);
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
     
     .hero-title-container {
       position: relative;
@@ -1641,7 +1671,9 @@
   <section class="hero" id="home">
     <div class="hero-image-container">
       <img src="images/homepage1.jpg" alt="UTSA NSBE Members" class="hero-image">
+      <video class="hero-image hero-video" id="heroVideo" data-src="videos/frc2026recap.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
     </div>
+    <button class="hero-video-toggle" id="heroVideoToggle" type="button" hidden>Pause background video</button>
     
     <div class="hero-title-container">
       <h1 class="hero-title">
@@ -1875,7 +1907,7 @@
         <i class="fab fa-instagram social-icon"></i>
         <div class="social-info">
           <h4>@utsansbe</h4>
-          <p>1.2K followers</p>
+          <p>1.6K followers</p>
         </div>
       </a>
       
@@ -1883,7 +1915,7 @@
         <i class="fab fa-linkedin social-icon"></i>
         <div class="social-info">
           <h4>UTSA NSBE</h4>
-          <p>394 connections</p>
+          <p>398 connections</p>
         </div>
       </a>
       
@@ -1939,6 +1971,60 @@
   </button>
 
   <script>
+    const heroVideo = document.getElementById('heroVideo');
+    const heroVideoToggle = document.getElementById('heroVideoToggle');
+    const hero = document.getElementById('home');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function playHeroVideo() {
+      if (!heroVideo.getAttribute('src')) {
+        heroVideo.src = heroVideo.dataset.src;
+      }
+      heroVideo.play().catch(error => {
+        if (error.name !== 'AbortError') {
+          console.error('Background video could not play:', error);
+          heroVideo.classList.remove('is-playing');
+          heroVideoToggle.hidden = true;
+        }
+      });
+    }
+
+    heroVideo.addEventListener('playing', () => {
+      heroVideo.classList.add('is-playing');
+      hero.classList.remove('is-paused');
+      heroVideoToggle.textContent = 'Pause background video';
+      heroVideoToggle.hidden = false;
+    });
+
+    heroVideo.addEventListener('error', () => {
+      console.error('Background video failed to load:', heroVideo.error);
+      heroVideo.classList.remove('is-playing');
+      heroVideoToggle.hidden = true;
+    });
+
+    heroVideoToggle.addEventListener('click', () => {
+      if (heroVideo.paused) {
+        playHeroVideo();
+      } else {
+        heroVideo.pause();
+        hero.classList.add('is-paused');
+        heroVideoToggle.textContent = 'Play background video';
+      }
+    });
+
+    function updateHeroMotion() {
+      if (reducedMotion.matches) {
+        heroVideo.pause();
+        heroVideo.classList.remove('is-playing');
+        heroVideoToggle.hidden = true;
+      } else {
+        playHeroVideo();
+      }
+    }
+
+    reducedMotion.addEventListener('change', updateHeroMotion);
+    updateHeroMotion();
+
     // Scroll reveal
     function revealOnScroll() {
       const reveals = document.querySelectorAll('.scroll-reveal');
