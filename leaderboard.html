@@ -376,6 +376,7 @@ body {
 }
 
 .tier-subtitle {
+    text-align: center;
     color: var(--color-muted-foreground);
     max-width: 800px;
     margin: 0 auto 2rem;
@@ -724,7 +725,7 @@ body {
         <!-- Full Chapter Standings (Unfiltered Master Roster) -->
         <section class="overall-section" id="section-overall-standings">
             <h2 class="section-title">Full Chapter Standings</h2>
-            <p class="tier-subtitle">Complete chapter roster ranked sequentially - check your points here</p>
+            <p class="tier-subtitle">Complete chapter roster ranked sequentially. Check your points here</p>
             <div style="max-width: 1000px; margin: 0 auto;">
                 <input id="search-overall" class="search-input" placeholder="Search Chapter Standings..." aria-label="Search Chapter Standings">
             </div>
@@ -945,6 +946,243 @@ body {
                 rows.forEach(r => container.appendChild(r));
             });
         });
+    })();
+    </script>
+
+    <style>
+    .scholarship-section, .frc-section { margin-bottom: 3.5rem; text-align: center; }
+    .scholarship-section .section-title, .frc-section .section-title { color: #ffffff; }
+    .scholarship-section .tier-subtitle, .frc-section .tier-subtitle { margin-bottom: 2rem; color: #a3a3a3; }
+
+    .scholarship-grid {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        max-width: 1000px;
+        margin: 2.5rem auto 0;
+    }
+
+    .scholarship-card {
+        position: relative;
+        flex: 1 1 260px;
+        max-width: 300px;
+        min-width: 0;
+        padding: 2rem 1.25rem 1.5rem;
+        border: 1px solid var(--award-border);
+        border-radius: 20px;
+        background: linear-gradient(180deg, var(--award-tint), rgba(10, 10, 10, 0.95));
+        box-shadow: 0 8px 28px var(--award-glow);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    .scholarship-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px var(--award-glow); }
+    .scholarship-gold { --award-color: #ffe066; --award-border: rgba(255, 215, 0, 0.5); --award-tint: rgba(255, 215, 0, 0.16); --award-glow: rgba(255, 215, 0, 0.18); order: 2; transform: translateY(-18px); }
+    .scholarship-gold:hover { transform: translateY(-24px); }
+    .scholarship-silver { --award-color: #e2e8f0; --award-border: rgba(226, 232, 240, 0.4); --award-tint: rgba(226, 232, 240, 0.12); --award-glow: rgba(226, 232, 240, 0.12); order: 1; }
+    .scholarship-bronze { --award-color: #f6ad55; --award-border: rgba(205, 127, 50, 0.5); --award-tint: rgba(205, 127, 50, 0.15); --award-glow: rgba(205, 127, 50, 0.15); order: 3; }
+
+    .scholarship-rank {
+        display: flex; align-items: center; justify-content: center;
+        width: 72px; height: 72px; margin-bottom: 1rem; border-radius: 50%;
+        background: var(--award-tint); border: 2px solid var(--award-color);
+        color: var(--award-color); font-size: 2rem; font-weight: 900;
+        box-shadow: 0 0 20px var(--award-glow);
+    }
+
+    .scholarship-place { color: var(--award-color); font-size: 1rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .scholarship-name { color: #ffffff; font-size: 1.25rem; font-weight: 800; line-height: 1.4; margin-bottom: 0.75rem; overflow-wrap: anywhere; max-width: 100%; }
+    .scholarship-points { display: inline-block; padding: 0.5rem 1rem; border-radius: 50px; background: var(--award-tint); border: 1px solid var(--award-border); color: var(--award-color); font-size: 0.95rem; font-weight: 700; }
+
+    .scholarship-award {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 0.4rem; width: 100%; margin-top: 1.25rem; padding-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .scholarship-label { color: #d4d4d4; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em; }
+    .scholarship-amount { color: var(--award-color); font-size: 2rem; font-weight: 900; line-height: 1.2; text-shadow: 0 0 16px var(--award-glow); }
+    .scholarship-status { display: inline-block; padding: 0.35rem 0.85rem; margin-top: 0.5rem; border-radius: 50px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35); color: #86efac; font-size: 0.75rem; font-weight: 700; }
+    .scholarship-disclaimer { max-width: 700px; margin: 1.5rem auto 0; padding: 0 1rem; text-align: center; color: #a3a3a3; font-size: 0.85rem; line-height: 1.6; }
+    .scholarship-empty { width: 100%; padding: 2rem 1rem; color: #a3a3a3; text-align: center; }
+
+    .frc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; max-width: 1000px; margin: 0 auto; }
+    .frc-card { border: 1px solid var(--frc-border); border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, var(--frc-tint), rgba(10, 10, 10, 0.95)); box-shadow: 0 8px 28px var(--frc-glow); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .frc-card:hover { transform: translateY(-5px); box-shadow: 0 12px 35px var(--frc-glow); }
+    .frc-gold { --frc-color: #ffe066; --frc-border: rgba(255, 215, 0, 0.5); --frc-tint: rgba(255, 215, 0, 0.14); --frc-glow: rgba(255, 215, 0, 0.12); }
+    .frc-silver { --frc-color: #e2e8f0; --frc-border: rgba(226, 232, 240, 0.4); --frc-tint: rgba(226, 232, 240, 0.12); --frc-glow: rgba(226, 232, 240, 0.1); }
+    .frc-bronze { --frc-color: #f6ad55; --frc-border: rgba(205, 127, 50, 0.5); --frc-tint: rgba(205, 127, 50, 0.15); --frc-glow: rgba(205, 127, 50, 0.12); }
+    .frc-card-header { padding: 1.4rem 1rem; background: var(--frc-tint); border-bottom: 1px solid var(--frc-border); }
+    .frc-card-header h3 { margin: 0; color: var(--frc-color); font-size: 1.65rem; font-weight: 900; letter-spacing: 0.08em; }
+    .frc-card-header p { margin: 0.25rem 0 0; color: var(--frc-color); font-size: 0.9rem; font-weight: 600; }
+    .frc-member-list { list-style: none; margin: 0; padding: 1.25rem 1rem 1.5rem; }
+    .frc-member-list li { padding: 0.45rem 0; color: #ffffff; font-size: 1rem; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+    .frc-footer { margin-top: 1.5rem; color: #a3a3a3; font-size: 0.9rem; font-weight: 600; }
+
+    @media (max-width: 900px) {
+        .scholarship-grid { flex-direction: column; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }
+        .scholarship-card { flex: none; width: 100%; max-width: 440px; }
+        .scholarship-gold { order: 1; transform: none; }
+        .scholarship-silver { order: 2; }
+        .scholarship-bronze { order: 3; }
+        .scholarship-gold:hover { transform: translateY(-5px); }
+    }
+    @media (max-width: 768px) {
+        .frc-grid { grid-template-columns: 1fr; max-width: 440px; }
+        .scholarship-amount { font-size: 1.75rem; }
+        .scholarship-disclaimer { font-size: 0.8rem; }
+        .scholarship-name { font-size: 1.15rem; }
+        .scholarship-rank { width: 62px; height: 62px; font-size: 1.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .scholarship-card, .frc-card { transition: none; } }
+    </style>
+
+    <template id="scholarship-board-template">
+        <section class="scholarship-section" id="scholarship-board" aria-labelledby="scholarship-title">
+            <h2 id="scholarship-title" class="section-title">Scholarship Board</h2>
+            <p class="tier-subtitle">Top 3 Members Currently in the Running</p>
+            <div id="scholarship-grid" class="scholarship-grid" role="list" aria-live="polite"><div class="scholarship-empty">Loading scholarship standings...</div></div>
+            <p class="scholarship-disclaimer">Scholarship standings are based on current chapter points and are subject to change throughout the academic year. Final scholarship recipients have not been confirmed.</p>
+        </section>
+    </template>
+
+    <template id="frc-results-template">
+        <section class="frc-section" id="frc-sponsorship-results" aria-labelledby="frc-title">
+            <h2 id="frc-title" class="section-title">FRC Sponsorship Tiers</h2>
+            <p class="tier-subtitle">Rankings through October 25, 2026</p>
+            <div class="frc-grid">
+                <article class="frc-card frc-gold"><header class="frc-card-header"><h3>GOLD</h3><p>5 Members</p></header><ul class="frc-member-list"><li>Christian Unogu</li><li>Lucia Njemanze</li><li>Amora Everest</li><li>Jordan Amissah</li><li>Victor Ayeni</li></ul></article>
+                <article class="frc-card frc-silver"><header class="frc-card-header"><h3>SILVER</h3><p>9 Members</p></header><ul class="frc-member-list"><li>Samuel Shusi</li><li>David Adetola</li><li>Fola Coker</li><li>Nabintou Bayo</li><li>Brianna Maseno</li><li>Miles Johnson</li><li>Brandon Ikwuagwu</li><li>Janiah Ledet</li><li>Treasure Anakani</li></ul></article>
+                <article class="frc-card frc-bronze"><header class="frc-card-header"><h3>BRONZE</h3><p>6 Members</p></header><ul class="frc-member-list"><li>Camden Lee</li><li>Tomi Asher</li><li>James Guerrero</li><li>Kelsie Nyamande</li><li>Naomi Atobajeun</li><li>Daniel Fasasi</li></ul></article>
+            </div>
+            <p class="frc-footer">UTSA NSBE &bull; 20 Sponsorship Recipients</p>
+        </section>
+    </template>
+
+    <script>
+    (() => {
+        const scholarshipAmounts = [null, null, null];
+        const scholarshipTiers = [
+            { rank: 1, place: "1st Place", theme: "scholarship-gold" },
+            { rank: 2, place: "2nd Place", theme: "scholarship-silver" },
+            { rank: 3, place: "3rd Place", theme: "scholarship-bronze" }
+        ];
+
+        function formatScholarshipAmount(amount) {
+            if (!Number.isFinite(amount) || amount < 0) return "TBD";
+            return amount.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+
+        function createScholarshipCard(member, index) {
+            const tier = scholarshipTiers[index];
+            const card = document.createElement("article");
+            card.className = `scholarship-card ${tier.theme}`;
+            card.setAttribute("role", "listitem");
+
+            const rank = document.createElement("div");
+            rank.className = "scholarship-rank";
+            rank.textContent = tier.rank;
+
+            const place = document.createElement("div");
+            place.className = "scholarship-place";
+            place.textContent = tier.place;
+
+            const name = document.createElement("div");
+            name.className = "scholarship-name";
+            name.textContent = member.name;
+
+            const points = document.createElement("div");
+            points.className = "scholarship-points";
+            points.textContent = `${member.points.toLocaleString("en-US")} Pts`;
+
+            const award = document.createElement("div");
+            award.className = "scholarship-award";
+
+            const label = document.createElement("span");
+            label.className = "scholarship-label";
+            label.textContent = "Projected Scholarship";
+
+            const amount = document.createElement("span");
+            amount.className = "scholarship-amount";
+            amount.textContent = formatScholarshipAmount(scholarshipAmounts[index]);
+
+            const status = document.createElement("span");
+            status.className = "scholarship-status";
+            status.textContent = "In the Running";
+
+            award.append(label, amount, status);
+            card.append(rank, place, name, points, award);
+            return card;
+        }
+
+        function getChapterStandings() {
+            return Array.from(document.querySelectorAll("#overall-scroll .overall-row"))
+                .map(row => {
+                    const rankElement = row.querySelector(".overall-rank");
+                    const nameElement = row.querySelector(".overall-name");
+                    const pointsElement = row.querySelector(".overall-points");
+                    if (!rankElement || !nameElement || !pointsElement) return null;
+
+                    const rank = Number.parseInt(rankElement.textContent.replace(/[^\d]/g, ""), 10);
+                    const name = nameElement.textContent.trim();
+                    const points = Number.parseFloat(pointsElement.textContent.replace(/[^0-9.-]/g, ""));
+                    if (!name || name === "—" || !Number.isFinite(rank) || !Number.isFinite(points) || rank < 1) return null;
+                    return { rank, name, points };
+                })
+                .filter(Boolean)
+                .sort((a, b) => a.rank - b.rank);
+        }
+
+        function updateScholarshipBoard() {
+            const grid = document.getElementById("scholarship-grid");
+            if (!grid) return;
+
+            const topThree = getChapterStandings().slice(0, 3);
+            grid.replaceChildren();
+            if (topThree.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "scholarship-empty";
+                empty.textContent = "Scholarship standings are currently unavailable.";
+                grid.appendChild(empty);
+                return;
+            }
+            topThree.forEach((member, index) => grid.appendChild(createScholarshipCard(member, index)));
+        }
+
+        function initializeScholarshipBoard() {
+            const overallSection = document.getElementById("section-overall-standings");
+            const overallScroll = document.getElementById("overall-scroll");
+            const previousTopThree = document.getElementById("section-top3-tier");
+            const scholarshipTemplate = document.getElementById("scholarship-board-template");
+            const frcTemplate = document.getElementById("frc-results-template");
+
+            if (!overallSection || !overallScroll || !scholarshipTemplate || !frcTemplate) return;
+
+            if (previousTopThree) {
+                previousTopThree.hidden = true;
+                previousTopThree.style.display = "none";
+            }
+
+            if (!document.getElementById("scholarship-board")) overallSection.before(scholarshipTemplate.content.cloneNode(true));
+
+            const existingFRC = document.querySelector("main .frc-section");
+            if (existingFRC) existingFRC.remove();
+            overallSection.before(frcTemplate.content.cloneNode(true));
+
+            const standingsObserver = new MutationObserver(updateScholarshipBoard);
+            standingsObserver.observe(overallScroll, { childList: true, subtree: true, characterData: true });
+
+            if (overallScroll.childElementCount > 0) updateScholarshipBoard();
+        }
+
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializeScholarshipBoard);
+        else initializeScholarshipBoard();
     })();
     </script>
 </body>

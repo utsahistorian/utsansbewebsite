@@ -1455,7 +1455,7 @@
                 overflow-y: auto;
             }
         }
-        
+
         @media (max-width: 480px) {
             .navbar {
                 padding: 0.75rem 1rem;
@@ -1624,7 +1624,7 @@
         <div class="container">
             <div class="section-header">
                 <p class="section-subtitle">Our Memories</p>
-                <h2 class="section-title">Browse by School Year</h2>
+                <h2 class="section-title">Browse by Semester</h2>
             </div>
 
             <div class="gallery-browser" id="galleryBrowser">
@@ -1848,7 +1848,6 @@
             ];
 
             const yearCollections = {
-                '2024-2025': galleryPhotos,
                 '2025-2026': [
                     { src: 'galleryphotos/25-26/2-5-26 Oracle Event.jpeg', title: '02/05/26 Oracle Event' },
                     { src: 'galleryphotos/25-26/2-6-26 BHM Kickoff.jpg', title: '02/06/26 BHM Kickoff' },
@@ -1861,7 +1860,13 @@
                     { src: 'galleryphotos/25-26/4-25-26 NSBE Banquet (1of2).jpg', title: '04/25/26 NSBE Banquet 1/2' },
                     { src: 'galleryphotos/25-26/4-25-26 NSBE Banquet (2of2).jpg', title: '04/25/26 NSBE Banquet 2/2' }
                 ],
-                '2026-2027': []
+                '2026-2027': [
+                    { src: 'galleryphotos/Fall 2026/9-3-26 General Body Meeting.webp', title: '9/3/26 General Board Meeting' },
+                    { src: 'galleryphotos/Fall 2026/9-5-26 Chicken N\' Pickle Social.webp', title: '9/5/26 Chicken N\' Pickle Social' },
+                    { src: 'galleryphotos/Fall 2026/20260926_172307346_iOS (Meals on the Move).jpg', title: '9/26/26 Meals on the Move' },
+                    { src: 'galleryphotos/Fall 2026/20261113_164626134_iOS (FRC Girls).jpg', title: '11/13/26 FRC 1/2' },
+                    { src: 'galleryphotos/Fall 2026/20261113_164740077_iOS (FRC Boys).jpg', title: '11/13/26 FRC 2/2' }
+                ]
             };
 
             function showFolderBrowser() {
